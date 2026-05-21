@@ -2,7 +2,7 @@
 
 Practice typing real Go code with a VSCode-style assist mode, an on-screen keyboard, and per-snippet WPM/accuracy stats.
 
-![Demo: typing `strings.HasPrefix`](docs/media/demo.gif)
+![Demo: typing `strings.HasPrefix`](docs/media/demo.webp)
 
 ## Highlights
 
@@ -17,10 +17,10 @@ Practice typing real Go code with a VSCode-style assist mode, an on-screen keybo
 
 | | |
 |---|---|
-| ![Snippet loaded](docs/media/02-snippet-loaded.png) <br>**Pick a snippet.** Category + max-lines filter; everything still untyped is dimmed. | ![Mid-typing](docs/media/03-mid-typing.png) <br>**Type along.** Typed characters brighten; live WPM / accuracy in the top-right. |
-| ![Wrong key](docs/media/04-wrong-key.png) <br>**Mistakes are visible.** The expected character flashes red until you backspace and retry. | ![Results](docs/media/05-results.png) <br>**Snippet complete.** Stats + your personal best are saved per snippet. |
+| ![Snippet loaded](docs/media/02-snippet-loaded.webp) <br>**Pick a snippet.** Category + max-lines filter; everything still untyped is dimmed. | ![Mid-typing](docs/media/03-mid-typing.webp) <br>**Type along.** Typed characters brighten; live WPM / accuracy in the top-right. |
+| ![Wrong key](docs/media/04-wrong-key.webp) <br>**Mistakes are visible.** The expected character flashes red until you backspace and retry. | ![Results](docs/media/05-results.webp) <br>**Snippet complete.** Stats + your personal best are saved per snippet. |
 
-| ![Touch-typing help](docs/media/06-help.png) |
+| ![Touch-typing help](docs/media/06-help.webp) |
 |---|
 | **Touch-typing reminders** (`?` to open). |
 
@@ -46,11 +46,11 @@ bun run validate-snippets
 
 ## Regenerating the media
 
-The screenshots and demo gif under `docs/media/` are produced by `scripts/media-capture/capture.mjs` against a running dev server:
+The screenshots and demo animation under `docs/media/` are produced by `scripts/media-capture/capture.mjs` against a running dev server, then encoded to WebP via `scripts/media-capture/encode-webp.sh` (requires `cwebp`, `img2webp`, and `ffmpeg` from libwebp + ffmpeg):
 
 ```bash
-bun run dev &                              # serve on 5174 if 5173 is busy
-APP_URL=http://localhost:5174 \
-  node scripts/media-capture/capture.mjs
-# Optional: re-encode the recorded webm to gif/mp4 with ffmpeg.
+bun run dev &                              # serves on 5173 (or next free port)
+APP_URL=http://localhost:5173 \
+  node scripts/media-capture/capture.mjs   # writes PNGs + demo.webm
+scripts/media-capture/encode-webp.sh       # PNG→WebP, WebM→animated WebP
 ```
