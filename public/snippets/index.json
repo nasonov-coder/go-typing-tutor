@@ -1,0 +1,158 @@
+{
+  "snippets": [
+    {
+      "id": "lib-cobra-find-001",
+      "title": "cobra.Command.Find (simplified)",
+      "category": "libraries",
+      "tags": ["cobra", "tree-walk"],
+      "source": {
+        "repo": "spf13/cobra",
+        "path": "command.go",
+        "url": "https://github.com/spf13/cobra/blob/main/command.go",
+        "sha": "main",
+        "license": "Apache-2.0"
+      },
+      "lines": 18
+    },
+    {
+      "id": "lib-errgroup-go-001",
+      "title": "errgroup.Group.Go",
+      "category": "libraries",
+      "tags": ["concurrency", "goroutines", "errgroup"],
+      "source": {
+        "repo": "golang/sync",
+        "path": "errgroup/errgroup.go",
+        "url": "https://github.com/golang/sync/blob/master/errgroup/errgroup.go",
+        "sha": "master",
+        "license": "BSD-3-Clause"
+      },
+      "lines": 19
+    },
+    {
+      "id": "lib-gin-bindquery-001",
+      "title": "gin.Context.BindQuery",
+      "category": "libraries",
+      "tags": ["gin", "http", "binding"],
+      "source": {
+        "repo": "gin-gonic/gin",
+        "path": "context.go",
+        "url": "https://github.com/gin-gonic/gin/blob/master/context.go",
+        "sha": "master",
+        "license": "MIT"
+      },
+      "lines": 11
+    },
+    {
+      "id": "leetcode-reverse-string-001",
+      "title": "Reverse String (in place)",
+      "category": "leetcode",
+      "tags": ["leetcode", "reverse-string", "two-pointers"],
+      "source": {
+        "repo": "halfrost/LeetCode-Go",
+        "path": "Algorithms/0344.Reverse-String/344. Reverse String.go",
+        "url": "https://github.com/halfrost/LeetCode-Go/blob/master/Algorithms/0344.Reverse-String/344.%20Reverse%20String.go",
+        "sha": "master",
+        "license": "MIT"
+      },
+      "lines": 5
+    },
+    {
+      "id": "leetcode-two-sum-001",
+      "title": "Two Sum",
+      "category": "leetcode",
+      "tags": ["leetcode", "two-sum", "hash-map"],
+      "source": {
+        "repo": "halfrost/LeetCode-Go",
+        "path": "Algorithms/0001.Two-Sum/1. Two Sum.go",
+        "url": "https://github.com/halfrost/LeetCode-Go/blob/master/Algorithms/0001.Two-Sum/1.%20Two%20Sum.go",
+        "sha": "master",
+        "license": "MIT"
+      },
+      "lines": 10
+    },
+    {
+      "id": "leetcode-valid-parens-001",
+      "title": "Valid Parentheses",
+      "category": "leetcode",
+      "tags": ["leetcode", "valid-parentheses", "stack"],
+      "source": {
+        "repo": "halfrost/LeetCode-Go",
+        "path": "Algorithms/0020.Valid-Parentheses/20. Valid Parentheses.go",
+        "url": "https://github.com/halfrost/LeetCode-Go/blob/master/Algorithms/0020.Valid-Parentheses/20.%20Valid%20Parentheses.go",
+        "sha": "master",
+        "license": "MIT"
+      },
+      "lines": 17
+    },
+    {
+      "id": "stdlib-slices-contains-001",
+      "title": "slices.Contains",
+      "category": "stdlib",
+      "tags": ["slices", "generics"],
+      "source": {
+        "repo": "golang/go",
+        "path": "src/slices/slices.go",
+        "url": "https://github.com/golang/go/blob/master/src/slices/slices.go",
+        "sha": "master",
+        "license": "BSD-3-Clause"
+      },
+      "lines": 12
+    },
+    {
+      "id": "stdlib-sort-search-001",
+      "title": "sort.Search (binary search)",
+      "category": "stdlib",
+      "tags": ["sort", "binary-search"],
+      "source": {
+        "repo": "golang/go",
+        "path": "src/sort/search.go",
+        "url": "https://github.com/golang/go/blob/master/src/sort/search.go",
+        "sha": "master",
+        "license": "BSD-3-Clause"
+      },
+      "lines": 12
+    },
+    {
+      "id": "stdlib-strings-hasprefix-001",
+      "title": "strings.HasPrefix",
+      "category": "stdlib",
+      "tags": ["strings", "predicate"],
+      "source": {
+        "repo": "golang/go",
+        "path": "src/strings/strings.go",
+        "url": "https://github.com/golang/go/blob/master/src/strings/strings.go",
+        "sha": "master",
+        "license": "BSD-3-Clause"
+      },
+      "lines": 3
+    },
+    {
+      "id": "stdlib-strings-hassuffix-001",
+      "title": "strings.HasSuffix",
+      "category": "stdlib",
+      "tags": ["strings", "predicate"],
+      "source": {
+        "repo": "golang/go",
+        "path": "src/strings/strings.go",
+        "url": "https://github.com/golang/go/blob/master/src/strings/strings.go",
+        "sha": "master",
+        "license": "BSD-3-Clause"
+      },
+      "lines": 3
+    },
+    {
+      "id": "stdlib-strings-trimprefix-001",
+      "title": "strings.TrimPrefix",
+      "category": "stdlib",
+      "tags": ["strings", "predicate"],
+      "source": {
+        "repo": "golang/go",
+        "path": "src/strings/strings.go",
+        "url": "https://github.com/golang/go/blob/master/src/strings/strings.go",
+        "sha": "master",
+        "license": "BSD-3-Clause"
+      },
+      "lines": 6
+    }
+  ]
+}

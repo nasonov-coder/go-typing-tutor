@@ -1,0 +1,15 @@
+{
+  "id": "lib-gin-bindquery-001",
+  "title": "gin.Context.BindQuery",
+  "category": "libraries",
+  "tags": ["gin", "http", "binding"],
+  "source": {
+    "repo": "gin-gonic/gin",
+    "path": "context.go",
+    "url": "https://github.com/gin-gonic/gin/blob/master/context.go",
+    "sha": "master",
+    "license": "MIT"
+  },
+  "code": "func (c *Context) BindQuery(obj any) error {\n\treturn c.MustBindWith(obj, binding.Query)\n}\n\nfunc (c *Context) MustBindWith(obj any, b binding.Binding) error {\n\tif err := c.ShouldBindWith(obj, b); err != nil {\n\t\tc.AbortWithError(http.StatusBadRequest, err).SetType(ErrorTypeBind)\n\t\treturn err\n\t}\n\treturn nil\n}\n",
+  "lines": 11
+}

@@ -1,0 +1,15 @@
+{
+  "id": "stdlib-strings-trimprefix-001",
+  "title": "strings.TrimPrefix",
+  "category": "stdlib",
+  "tags": ["strings", "predicate"],
+  "source": {
+    "repo": "golang/go",
+    "path": "src/strings/strings.go",
+    "url": "https://github.com/golang/go/blob/master/src/strings/strings.go",
+    "sha": "master",
+    "license": "BSD-3-Clause"
+  },
+  "code": "func TrimPrefix(s, prefix string) string {\n\tif HasPrefix(s, prefix) {\n\t\treturn s[len(prefix):]\n\t}\n\treturn s\n}\n",
+  "lines": 6
+}

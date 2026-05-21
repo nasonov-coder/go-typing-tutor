@@ -1,0 +1,15 @@
+{
+  "id": "leetcode-reverse-string-001",
+  "title": "Reverse String (in place)",
+  "category": "leetcode",
+  "tags": ["leetcode", "reverse-string", "two-pointers"],
+  "source": {
+    "repo": "halfrost/LeetCode-Go",
+    "path": "Algorithms/0344.Reverse-String/344. Reverse String.go",
+    "url": "https://github.com/halfrost/LeetCode-Go/blob/master/Algorithms/0344.Reverse-String/344.%20Reverse%20String.go",
+    "sha": "master",
+    "license": "MIT"
+  },
+  "code": "func reverseString(s []byte) {\n\tfor i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {\n\t\ts[i], s[j] = s[j], s[i]\n\t}\n}\n",
+  "lines": 5
+}

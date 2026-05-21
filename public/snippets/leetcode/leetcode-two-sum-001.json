@@ -1,0 +1,15 @@
+{
+  "id": "leetcode-two-sum-001",
+  "title": "Two Sum",
+  "category": "leetcode",
+  "tags": ["leetcode", "two-sum", "hash-map"],
+  "source": {
+    "repo": "halfrost/LeetCode-Go",
+    "path": "Algorithms/0001.Two-Sum/1. Two Sum.go",
+    "url": "https://github.com/halfrost/LeetCode-Go/blob/master/Algorithms/0001.Two-Sum/1.%20Two%20Sum.go",
+    "sha": "master",
+    "license": "MIT"
+  },
+  "code": "func twoSum(nums []int, target int) []int {\n\tm := make(map[int]int)\n\tfor i, v := range nums {\n\t\tif idx, ok := m[target-v]; ok {\n\t\t\treturn []int{idx, i}\n\t\t}\n\t\tm[v] = i\n\t}\n\treturn nil\n}\n",
+  "lines": 10
+}

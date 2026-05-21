@@ -1,0 +1,242 @@
+import {
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
+import type { HighlightedChar } from '../engine/highlight';
+import {
+  initialState,
+  reduce,
+  type TypingState,
+} from '../engine/typingState';
+import { applyAssist, type AssistMode } from '../engine/ideAssist';
+import { computeStats, type RunStats } from '../engine/stats';
+
+export interface ProgressUpdate {
+  stats: RunStats;
+  nextChar: string | null;
+  cursor: number;
+  total: number;
+}
+
+interface Props {
+  chars: HighlightedChar[];
+  mode: AssistMode;
+  snippetKey: string;
+  onComplete?: (stats: RunStats) => void;
+  onProgress?: (update: ProgressUpdate) => void;
+  showWhitespaceMarkers: boolean;
+}
+
+function reducer(state: TypingState, action: Parameters<typeof reduce>[1]) {
+  return reduce(state, action);
+}
+
+function nextCharOf(state: TypingState): string | null {
+  if (state.cursor >= state.chars.length) return null;
+  return state.chars[state.cursor].char;
+}
+
+export function TypingArea({
+  chars,
+  mode,
+  snippetKey,
+  onComplete,
+  onProgress,
+  showWhitespaceMarkers,
+}: Props) {
+  const [state, dispatch] = useReducer(reducer, chars, initialState);
+
+  // Reset when the snippet (or its char array) changes.
+  useEffect(() => {
+    dispatch({ type: 'reset' });
+  }, [snippetKey]);
+
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [focused, setFocused] = useState(false);
+
+  // Keep a ref to the latest state so the tick interval doesn't need to be
+  // torn down on every keystroke.
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  const progressRef = useRef(onProgress);
+  progressRef.current = onProgress;
+
+  // Push progress on every state change.
+  useEffect(() => {
+    progressRef.current?.({
+      stats: computeStats(state),
+      nextChar: nextCharOf(state),
+      cursor: state.cursor,
+      total: state.chars.length,
+    });
+  }, [state]);
+
+  // Tick while a run is active so elapsed time / WPM keep moving between keystrokes.
+  useEffect(() => {
+    if (state.startedAt === null || state.finishedAt !== null) return;
+    const id = window.setInterval(() => {
+      const s = stateRef.current;
+      progressRef.current?.({
+        stats: computeStats(s),
+        nextChar: nextCharOf(s),
+        cursor: s.cursor,
+        total: s.chars.length,
+      });
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [state.startedAt, state.finishedAt]);
+
+  // Fire onComplete exactly once per run.
+  const completedRef = useRef(false);
+  useEffect(() => {
+    if (state.finishedAt !== null && !completedRef.current) {
+      completedRef.current = true;
+      onComplete?.(computeStats(state));
+    }
+    if (state.finishedAt === null) completedRef.current = false;
+  }, [state, onComplete]);
+
+  const onKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        dispatch({ type: 'backspace' });
+        return;
+      }
+
+      let typed: string | null = null;
+      if (e.key === 'Enter') typed = '\n';
+      else if (e.key === 'Tab') typed = '\t';
+      else if (e.key.length === 1) typed = e.key;
+
+      if (typed === null) return;
+      e.preventDefault();
+
+      const assist = applyAssist(chars, state.cursor, typed, mode);
+      dispatch({
+        type: 'type',
+        char: typed,
+        assist: assist ?? undefined,
+      });
+    },
+    [chars, mode, state.cursor],
+  );
+
+  const handleFocus = useCallback(() => {
+    setFocused(true);
+    inputRef.current?.focus();
+  }, []);
+  const handleBlur = useCallback(() => setFocused(false), []);
+
+  const charRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const [caretStyle, setCaretStyle] = useState<React.CSSProperties>({
+    display: 'none',
+  });
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const el = charRefs.current[state.cursor];
+    if (!el) {
+      setCaretStyle({ display: 'none' });
+      return;
+    }
+    const elRect = el.getBoundingClientRect();
+    const rootRect = root.getBoundingClientRect();
+    setCaretStyle({
+      left: `${elRect.left - rootRect.left}px`,
+      top: `${elRect.top - rootRect.top}px`,
+      height: `${elRect.height}px`,
+    });
+  }, [state.cursor, chars]);
+
+  return (
+    <div
+      ref={rootRef}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      onClick={() => inputRef.current?.focus()}
+      className="typing-snippet"
+      role="textbox"
+      aria-label="Go typing tutor"
+    >
+      <input
+        ref={inputRef}
+        className="typing-input"
+        autoFocus
+        aria-hidden
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onChange={() => {
+          /* keystrokes handled via keydown on the root */
+        }}
+      />
+
+      {chars.map((ch, i) => {
+        const status = state.status[i];
+        return (
+          <span
+            key={i}
+            ref={(el) => {
+              charRefs.current[i] = el;
+            }}
+            className={`tok state-${status}`}
+            style={{ color: ch.color }}
+          >
+            {renderChar(ch.char, showWhitespaceMarkers)}
+          </span>
+        );
+      })}
+
+      <span className="caret" style={caretStyle} aria-hidden />
+
+      {!focused && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(13,17,23,0.55)',
+            backdropFilter: 'blur(2px)',
+            borderRadius: 8,
+            pointerEvents: 'none',
+          }}
+        >
+          <span style={{ color: 'var(--fg-dim)', fontSize: 14 }}>
+            Click or press any key to start typing
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function renderChar(ch: string, showWs: boolean): React.ReactNode {
+  if (ch === '\n') {
+    return (
+      <>
+        {showWs && <span className="ws-marker">↵</span>}
+        {'\n'}
+      </>
+    );
+  }
+  if (ch === '\t') {
+    return (
+      <>
+        {showWs && <span className="ws-marker">→</span>}
+        {'\t'}
+      </>
+    );
+  }
+  return ch;
+}

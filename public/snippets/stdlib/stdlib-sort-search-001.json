@@ -1,0 +1,15 @@
+{
+  "id": "stdlib-sort-search-001",
+  "title": "sort.Search (binary search)",
+  "category": "stdlib",
+  "tags": ["sort", "binary-search"],
+  "source": {
+    "repo": "golang/go",
+    "path": "src/sort/search.go",
+    "url": "https://github.com/golang/go/blob/master/src/sort/search.go",
+    "sha": "master",
+    "license": "BSD-3-Clause"
+  },
+  "code": "func Search(n int, f func(int) bool) int {\n\ti, j := 0, n\n\tfor i < j {\n\t\th := int(uint(i+j) >> 1)\n\t\tif !f(h) {\n\t\t\ti = h + 1\n\t\t} else {\n\t\t\tj = h\n\t\t}\n\t}\n\treturn i\n}\n",
+  "lines": 12
+}

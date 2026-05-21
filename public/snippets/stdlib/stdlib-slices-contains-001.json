@@ -1,0 +1,15 @@
+{
+  "id": "stdlib-slices-contains-001",
+  "title": "slices.Contains",
+  "category": "stdlib",
+  "tags": ["slices", "generics"],
+  "source": {
+    "repo": "golang/go",
+    "path": "src/slices/slices.go",
+    "url": "https://github.com/golang/go/blob/master/src/slices/slices.go",
+    "sha": "master",
+    "license": "BSD-3-Clause"
+  },
+  "code": "func Contains[S ~[]E, E comparable](s S, v E) bool {\n\treturn Index(s, v) >= 0\n}\n\nfunc Index[S ~[]E, E comparable](s S, v E) int {\n\tfor i := range s {\n\t\tif v == s[i] {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n",
+  "lines": 12
+}

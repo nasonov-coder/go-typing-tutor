@@ -1,0 +1,15 @@
+{
+  "id": "lib-errgroup-go-001",
+  "title": "errgroup.Group.Go",
+  "category": "libraries",
+  "tags": ["concurrency", "goroutines", "errgroup"],
+  "source": {
+    "repo": "golang/sync",
+    "path": "errgroup/errgroup.go",
+    "url": "https://github.com/golang/sync/blob/master/errgroup/errgroup.go",
+    "sha": "master",
+    "license": "BSD-3-Clause"
+  },
+  "code": "func (g *Group) Go(f func() error) {\n\tif g.sem != nil {\n\t\tg.sem <- token{}\n\t}\n\n\tg.wg.Add(1)\n\tgo func() {\n\t\tdefer g.done()\n\n\t\tif err := f(); err != nil {\n\t\t\tg.errOnce.Do(func() {\n\t\t\t\tg.err = err\n\t\t\t\tif g.cancel != nil {\n\t\t\t\t\tg.cancel(g.err)\n\t\t\t\t}\n\t\t\t})\n\t\t}\n\t}()\n}\n",
+  "lines": 19
+}

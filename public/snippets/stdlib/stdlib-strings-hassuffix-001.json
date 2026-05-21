@@ -1,0 +1,15 @@
+{
+  "id": "stdlib-strings-hassuffix-001",
+  "title": "strings.HasSuffix",
+  "category": "stdlib",
+  "tags": ["strings", "predicate"],
+  "source": {
+    "repo": "golang/go",
+    "path": "src/strings/strings.go",
+    "url": "https://github.com/golang/go/blob/master/src/strings/strings.go",
+    "sha": "master",
+    "license": "BSD-3-Clause"
+  },
+  "code": "func HasSuffix(s, suffix string) bool {\n\treturn len(s) >= len(suffix) && s[len(s)-len(suffix):] == suffix\n}\n",
+  "lines": 3
+}

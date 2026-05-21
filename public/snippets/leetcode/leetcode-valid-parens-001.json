@@ -1,0 +1,15 @@
+{
+  "id": "leetcode-valid-parens-001",
+  "title": "Valid Parentheses",
+  "category": "leetcode",
+  "tags": ["leetcode", "valid-parentheses", "stack"],
+  "source": {
+    "repo": "halfrost/LeetCode-Go",
+    "path": "Algorithms/0020.Valid-Parentheses/20. Valid Parentheses.go",
+    "url": "https://github.com/halfrost/LeetCode-Go/blob/master/Algorithms/0020.Valid-Parentheses/20.%20Valid%20Parentheses.go",
+    "sha": "master",
+    "license": "MIT"
+  },
+  "code": "func isValid(s string) bool {\n\tstack := make([]byte, 0, len(s))\n\tpairs := map[byte]byte{')': '(', ']': '[', '}': '{'}\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tswitch c {\n\t\tcase '(', '[', '{':\n\t\t\tstack = append(stack, c)\n\t\tcase ')', ']', '}':\n\t\t\tif len(stack) == 0 || stack[len(stack)-1] != pairs[c] {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tstack = stack[:len(stack)-1]\n\t\t}\n\t}\n\treturn len(stack) == 0\n}\n",
+  "lines": 17
+}
