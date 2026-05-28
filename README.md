@@ -1,5 +1,7 @@
 # Go Typing Tutor
 
+[![CI](https://github.com/nasonov-coder/go-typing-tutor/actions/workflows/ci.yml/badge.svg)](https://github.com/nasonov-coder/go-typing-tutor/actions/workflows/ci.yml)
+
 Practice typing real Go code with a VSCode-style assist mode, an on-screen keyboard, and per-snippet WPM/accuracy stats.
 
 ![Demo: typing `strings.HasPrefix`](docs/media/demo.webp)
