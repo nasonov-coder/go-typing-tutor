@@ -48,16 +48,6 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [loadingSnippet, setLoadingSnippet] = useState(false);
 
-  useEffect(() => {
-    loadIndex()
-      .then((entries) => {
-        setIndex(entries);
-        if (entries.length > 0) void pickSnippet(entries[0]);
-      })
-      .catch((e) => setError(String(e)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const pickSnippet = useCallback(async (entry: SnippetIndexEntry) => {
     setLoadingSnippet(true);
     setError(null);
@@ -82,6 +72,15 @@ export default function App() {
       setLoadingSnippet(false);
     }
   }, []);
+
+  useEffect(() => {
+    loadIndex()
+      .then((entries) => {
+        setIndex(entries);
+        if (entries.length > 0) void pickSnippet(entries[0]);
+      })
+      .catch((e) => setError(String(e)));
+  }, [pickSnippet]);
 
   const handleComplete = useCallback(
     (stats: RunStats) => {

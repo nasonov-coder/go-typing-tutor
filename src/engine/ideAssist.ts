@@ -100,7 +100,6 @@ export function applyAssist(
     }
     if (onlyWs && scan > pos && scan < chars.length) {
       autoAdvance += scan - pos;
-      pos = scan;
     }
   }
 

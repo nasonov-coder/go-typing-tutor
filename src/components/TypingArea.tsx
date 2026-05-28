@@ -61,10 +61,15 @@ export function TypingArea({
   // Keep a ref to the latest state so the tick interval doesn't need to be
   // torn down on every keystroke.
   const stateRef = useRef(state);
-  stateRef.current = state;
-
   const progressRef = useRef(onProgress);
-  progressRef.current = onProgress;
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  useEffect(() => {
+    progressRef.current = onProgress;
+  }, [onProgress]);
 
   // Push progress on every state change.
   useEffect(() => {
