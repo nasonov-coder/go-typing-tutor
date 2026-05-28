@@ -178,7 +178,8 @@ export default function App() {
               fontSize: 26,
               fontWeight: 800,
               letterSpacing: '-0.02em',
-              background: 'linear-gradient(90deg, #00f5d4 0%, #a252ff 100%)',
+              color: 'var(--accent)',
+              background: 'linear-gradient(90deg, var(--accent) 0%, var(--accent-purple) 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}
@@ -299,7 +300,10 @@ export default function App() {
               minHeight: 220,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'center',
+              // `safe center` keeps short placeholders centered but falls back
+              // to top-alignment when the snippet is taller than the box —
+              // plain `center` clips the top in a scrollable flex container.
+              justifyContent: 'safe center',
             }}
           >
             {error && <div style={{ color: 'var(--wrong-fg)', fontWeight: 500 }}>Error: {error}</div>}

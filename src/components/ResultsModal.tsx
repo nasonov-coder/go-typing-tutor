@@ -43,10 +43,11 @@ export function ResultsModal({ stats, best, onRetry, onNext }: Props) {
           fontSize: 24, 
           fontWeight: 800, 
           letterSpacing: '-0.02em',
-          background: 'linear-gradient(to right, #00f5d4, #b57cff)', 
-          WebkitBackgroundClip: 'text', 
+          color: 'var(--accent)',
+          background: 'linear-gradient(to right, var(--accent), var(--accent-purple))',
+          WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
-          marginBottom: '1rem' 
+          marginBottom: '1rem'
         }}>
           Snippet Completed!
         </h2>

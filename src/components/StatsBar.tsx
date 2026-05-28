@@ -42,7 +42,7 @@ function Stat({ label, value, isHighlight, isPurple, isMuted }: StatProps) {
     valColor = 'var(--accent)';
     glowStyle = { textShadow: '0 0 10px rgba(0, 245, 212, 0.4)' };
   } else if (isPurple) {
-    valColor = '#b57cff';
+    valColor = 'var(--accent-purple)';
     glowStyle = { textShadow: '0 0 10px rgba(181, 124, 255, 0.4)' };
   } else if (isMuted) {
     valColor = 'var(--fg-dim)';
