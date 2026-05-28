@@ -77,6 +77,41 @@ describe('typingState', () => {
     expect(s.status[1]).toBe('correct');
   });
 
+  test('pause before start is a no-op', () => {
+    let s = initialState(toChars('hi'));
+    s = reduce(s, { type: 'pause' });
+    expect(s.pausedAt).toBeNull();
+    expect(s.pausedMs).toBe(0);
+  });
+
+  test('pause after start records pausedAt, resume clears it', () => {
+    let s = initialState(toChars('hi'));
+    s = reduce(s, { type: 'type', char: 'h' });
+    s = reduce(s, { type: 'pause' });
+    expect(s.pausedAt).not.toBeNull();
+    s = reduce(s, { type: 'resume' });
+    expect(s.pausedAt).toBeNull();
+    expect(s.pausedMs).toBeGreaterThanOrEqual(0);
+  });
+
+  test('double pause does not reset the pause start', () => {
+    let s = initialState(toChars('hi'));
+    s = reduce(s, { type: 'type', char: 'h' });
+    s = reduce(s, { type: 'pause' });
+    const at = s.pausedAt;
+    s = reduce(s, { type: 'pause' });
+    expect(s.pausedAt).toBe(at);
+  });
+
+  test('keystroke while paused closes the pause', () => {
+    let s = initialState(toChars('hi'));
+    s = reduce(s, { type: 'type', char: 'h' });
+    s = reduce(s, { type: 'pause' });
+    expect(s.pausedAt).not.toBeNull();
+    s = reduce(s, { type: 'type', char: 'i' });
+    expect(s.pausedAt).toBeNull();
+  });
+
   test('reset returns to initial', () => {
     let s = initialState(toChars('hi'));
     s = reduce(s, { type: 'type', char: 'h' });

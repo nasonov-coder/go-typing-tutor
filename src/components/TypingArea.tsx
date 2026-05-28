@@ -81,9 +81,15 @@ export function TypingArea({
     });
   }, [state]);
 
-  // Tick while a run is active so elapsed time / WPM keep moving between keystrokes.
+  // Freeze the timer while out of focus: pause on blur, resume on focus.
   useEffect(() => {
-    if (state.startedAt === null || state.finishedAt !== null) return;
+    dispatch({ type: focused ? 'resume' : 'pause' });
+  }, [focused]);
+
+  // Tick while a run is active AND focused, so elapsed time / WPM keep moving
+  // between keystrokes. While blurred the clock is frozen, so don't tick.
+  useEffect(() => {
+    if (state.startedAt === null || state.finishedAt !== null || !focused) return;
     const id = window.setInterval(() => {
       const s = stateRef.current;
       progressRef.current?.({
@@ -94,7 +100,7 @@ export function TypingArea({
       });
     }, 250);
     return () => window.clearInterval(id);
-  }, [state.startedAt, state.finishedAt]);
+  }, [state.startedAt, state.finishedAt, focused]);
 
   // Fire onComplete exactly once per run.
   const completedRef = useRef(false);
@@ -159,6 +165,17 @@ export function TypingArea({
       top: `${elRect.top - rootRect.top}px`,
       height: `${elRect.height}px`,
     });
+    // Keep the current line in view as the caret moves down a long snippet,
+    // and lead-scroll so ~2 lines past the caret stay visible (read-ahead).
+    const scroller = root.closest<HTMLElement>('.cyber-scroll');
+    if (scroller) {
+      const scRect = scroller.getBoundingClientRect();
+      const margin = elRect.height * 2; // ≈ two lines of read-ahead
+      const belowBottom = elRect.bottom + margin - scRect.bottom;
+      const aboveTop = elRect.top - margin - scRect.top;
+      if (belowBottom > 0) scroller.scrollTop += belowBottom;
+      else if (aboveTop < 0) scroller.scrollTop += aboveTop;
+    }
   }, [state.cursor, chars]);
 
   return (
@@ -237,7 +254,9 @@ export function TypingArea({
             }}
           >
             <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', animation: 'blink-glow 1.1s infinite' }} />
-            Click or press any key to start typing
+            {state.startedAt !== null && state.finishedAt === null
+              ? 'Paused — click to resume'
+              : 'Click or press any key to start typing'}
           </span>
         </div>
       )}

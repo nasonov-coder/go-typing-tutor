@@ -12,6 +12,10 @@ export interface TypingState {
   mistakes: number[];
   startedAt: number | null;
   finishedAt: number | null;
+  /** Total elapsed time (ms) spent paused (i.e. while out of focus). */
+  pausedMs: number;
+  /** Timestamp the current pause began, or null if not paused. */
+  pausedAt: number | null;
 }
 
 export function initialState(chars: HighlightedChar[]): TypingState {
@@ -24,12 +28,16 @@ export function initialState(chars: HighlightedChar[]): TypingState {
     mistakes: chars.map(() => 0),
     startedAt: null,
     finishedAt: null,
+    pausedMs: 0,
+    pausedAt: null,
   };
 }
 
 export type Action =
   | { type: 'type'; char: string; assist?: AssistResult }
   | { type: 'backspace' }
+  | { type: 'pause' }
+  | { type: 'resume' }
   | { type: 'reset' };
 
 export interface AssistResult {
@@ -40,9 +48,37 @@ export interface AssistResult {
 export function reduce(state: TypingState, action: Action): TypingState {
   if (state.finishedAt !== null && action.type !== 'reset') return state;
 
+  // If input arrives while still paused (focus + keystroke in the same tick),
+  // close the open pause first so the away-time is credited as paused.
+  if (
+    state.pausedAt !== null &&
+    (action.type === 'type' || action.type === 'backspace')
+  ) {
+    state = {
+      ...state,
+      pausedMs: state.pausedMs + (Date.now() - state.pausedAt),
+      pausedAt: null,
+    };
+  }
+
   switch (action.type) {
     case 'reset':
       return initialState(state.chars);
+
+    case 'pause': {
+      // Only meaningful while a run is active and not already paused.
+      if (state.startedAt === null || state.pausedAt !== null) return state;
+      return { ...state, pausedAt: Date.now() };
+    }
+
+    case 'resume': {
+      if (state.pausedAt === null) return state;
+      return {
+        ...state,
+        pausedMs: state.pausedMs + (Date.now() - state.pausedAt),
+        pausedAt: null,
+      };
+    }
 
     case 'backspace': {
       // If the cursor sits on a char marked 'wrong' (mismatched keystroke that
