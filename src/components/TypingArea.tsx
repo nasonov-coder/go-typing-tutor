@@ -211,13 +211,32 @@ export function TypingArea({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'rgba(13,17,23,0.55)',
-            backdropFilter: 'blur(2px)',
-            borderRadius: 8,
+            background: 'rgba(7, 9, 14, 0.45)',
+            backdropFilter: 'blur(5px)',
+            borderRadius: 12,
             pointerEvents: 'none',
+            zIndex: 10,
+            transition: 'all 0.3s ease',
           }}
         >
-          <span style={{ color: 'var(--fg-dim)', fontSize: 14 }}>
+          <span 
+            className="cyber-card"
+            style={{ 
+              color: 'var(--accent)', 
+              fontSize: 14, 
+              fontWeight: 600,
+              padding: '0.6rem 1.2rem',
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              background: 'rgba(7, 9, 14, 0.85)',
+              border: '1px solid rgba(0, 245, 212, 0.3)',
+              boxShadow: '0 4px 20px rgba(0, 245, 212, 0.15)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8
+            }}
+          >
+            <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', animation: 'blink-glow 1.1s infinite' }} />
             Click or press any key to start typing
           </span>
         </div>

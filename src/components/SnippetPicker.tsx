@@ -26,17 +26,15 @@ export function SnippetPicker({ index, selectedId, onPick }: Props) {
 
   return (
     <div
+      className="cyber-card"
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 8,
-        minWidth: 240,
-        maxWidth: 280,
-        padding: '0.75rem',
-        background: 'var(--bg-elev)',
-        border: '1px solid #30363d',
-        borderRadius: 8,
-        maxHeight: '70vh',
+        gap: 12,
+        minWidth: 260,
+        maxWidth: 300,
+        padding: '1rem',
+        maxHeight: '75vh',
         overflow: 'hidden',
       }}
     >
@@ -45,10 +43,15 @@ export function SnippetPicker({ index, selectedId, onPick }: Props) {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="btn"
-          style={{ flex: 1 }}
+          style={{ 
+            flex: 1, 
+            background: 'rgba(0,0,0,0.2)', 
+            paddingRight: '1rem',
+            border: '1px solid var(--border)'
+          }}
         >
           {categories.map((c) => (
-            <option key={c} value={c}>
+            <option key={c} value={c} style={{ background: '#090d16', color: 'var(--fg)' }}>
               {c}
             </option>
           ))}
@@ -60,52 +63,65 @@ export function SnippetPicker({ index, selectedId, onPick }: Props) {
           value={maxLines}
           onChange={(e) => setMaxLines(Number(e.target.value))}
           className="btn"
-          style={{ width: 70 }}
+          style={{ 
+            width: 70, 
+            background: 'rgba(0,0,0,0.2)', 
+            border: '1px solid var(--border)',
+            textAlign: 'center'
+          }}
           title="Max lines"
         />
       </div>
 
-      <div style={{ overflow: 'auto', flex: 1 }}>
-        {filtered.map((e) => (
-          <button
-            key={e.id}
-            onClick={() => onPick(e.id)}
-            className="btn"
-            style={{
-              width: '100%',
-              justifyContent: 'flex-start',
-              marginBottom: 4,
-              borderColor:
-                e.id === selectedId ? 'var(--accent)' : '#30363d',
-              background:
-                e.id === selectedId ? 'rgba(88,166,255,0.08)' : undefined,
-              textAlign: 'left',
-            }}
-            title={`${e.source.repo} • ${e.lines} lines`}
-          >
-            <div
+      <div className="cyber-scroll" style={{ overflowY: 'auto', flex: 1, paddingRight: 4 }}>
+        {filtered.map((e) => {
+          const isSelected = e.id === selectedId;
+          return (
+            <button
+              key={e.id}
+              onClick={() => onPick(e.id)}
+              className="btn"
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 2,
                 width: '100%',
+                justifyContent: 'flex-start',
+                marginBottom: 6,
+                borderColor: isSelected ? 'var(--accent)' : 'var(--border)',
+                background: isSelected ? 'rgba(0, 245, 212, 0.08)' : 'rgba(255, 255, 255, 0.01)',
+                boxShadow: isSelected ? '0 0 12px rgba(0, 245, 212, 0.15)' : 'none',
+                textAlign: 'left',
+                padding: '0.6rem 0.8rem',
+                transition: 'all 0.2s ease',
               }}
+              title={`${e.source.repo} • ${e.lines} lines`}
             >
-              <span style={{ fontWeight: 600 }}>{e.title ?? e.id}</span>
-              <span
+              <div
                 style={{
-                  color: 'var(--fg-dim)',
-                  fontSize: 11,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 3,
+                  width: '100%',
                 }}
               >
-                {e.category} · {e.lines} lines · {e.source.repo}
-              </span>
-            </div>
-          </button>
-        ))}
+                <span style={{ fontWeight: 600, color: isSelected ? 'var(--fg)' : 'rgba(243, 244, 246, 0.9)' }}>
+                  {e.title ?? e.id}
+                </span>
+                <span
+                  style={{
+                    color: isSelected ? 'var(--accent)' : 'var(--fg-dim)',
+                    fontSize: 11,
+                    opacity: isSelected ? 1 : 0.8,
+                    letterSpacing: '0.01em',
+                  }}
+                >
+                  {e.category} · {e.lines} lines
+                </span>
+              </div>
+            </button>
+          );
+        })}
         {filtered.length === 0 && (
-          <div style={{ color: 'var(--fg-dim)', fontSize: 13 }}>
-            No snippets match the current filters.
+          <div style={{ color: 'var(--fg-dim)', fontSize: 13, textAlign: 'center', marginTop: '2rem' }}>
+            No snippets match filters.
           </div>
         )}
       </div>

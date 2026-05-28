@@ -107,14 +107,15 @@ export function Keyboard({ nextChar, visible = true }: Props) {
 
   return (
     <div
+      className="cyber-card"
       style={{
-        background: 'var(--bg-elev)',
-        border: '1px solid #30363d',
-        borderRadius: 10,
-        padding: '0.6rem',
+        background: 'rgba(13, 18, 30, 0.4)',
+        border: '1px solid var(--border)',
+        borderRadius: 12,
+        padding: '1rem',
         display: 'flex',
         flexDirection: 'column',
-        gap: 6,
+        gap: 12,
         userSelect: 'none',
       }}
       aria-label="On-screen keyboard with finger zones"
@@ -125,6 +126,8 @@ export function Keyboard({ nextChar, visible = true }: Props) {
           flexDirection: 'column',
           gap,
           alignItems: 'center',
+          width: '100%',
+          overflowX: 'auto',
         }}
       >
         {ROWS.map((row, rowIdx) => (
@@ -148,32 +151,33 @@ export function Keyboard({ nextChar, visible = true }: Props) {
                   style={{
                     position: 'relative',
                     width: k.width * unit,
-                    height: 36,
+                    height: 38,
                     borderRadius: 6,
-                    border: `1px solid ${highlight ? baseColor : '#30363d'}`,
+                    border: `1px solid ${highlight ? baseColor : 'rgba(255, 255, 255, 0.08)'}`,
                     background: highlight
                       ? baseColor
-                      : `color-mix(in srgb, ${baseColor} 16%, var(--bg))`,
+                      : `color-mix(in srgb, ${baseColor} 9%, rgba(13, 18, 30, 0.95))`,
                     boxShadow: highlight
-                      ? `0 0 0 2px ${baseColor}88, 0 0 14px ${baseColor}66`
-                      : 'inset 0 -2px 0 rgba(0,0,0,0.25)',
-                    color: highlight ? '#0d1117' : 'var(--fg)',
+                      ? `0 0 16px ${baseColor}77, inset 0 1px 0 rgba(255,255,255,0.4)`
+                      : 'inset 0 1px 0 rgba(255,255,255,0.02), inset 0 -2px 0 rgba(0,0,0,0.5)',
+                    color: highlight ? '#07090e' : 'rgba(243, 244, 246, 0.8)',
                     fontSize: 11,
-                    fontFamily: 'JetBrains Mono, ui-monospace, monospace',
+                    fontFamily: 'var(--font-mono)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
                     lineHeight: 1.1,
-                    transition: 'background 80ms linear, box-shadow 80ms linear',
+                    cursor: 'default',
+                    transition: 'all 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
                   }}
                 >
                   {k.upper && (
-                    <span style={{ opacity: highlight ? 0.85 : 0.55, fontSize: 10 }}>
+                    <span style={{ opacity: highlight ? 0.9 : 0.45, fontSize: 9, fontWeight: highlight ? 700 : 500 }}>
                       {k.upper}
                     </span>
                   )}
-                  <span style={{ fontWeight: highlight ? 700 : 500 }}>
+                  <span style={{ fontWeight: highlight ? 800 : 600 }}>
                     {k.label}
                   </span>
                   {hasBump && (
@@ -181,14 +185,14 @@ export function Keyboard({ nextChar, visible = true }: Props) {
                       aria-hidden
                       style={{
                         position: 'absolute',
-                        bottom: 4,
+                        bottom: 5,
                         left: '50%',
                         transform: 'translateX(-50%)',
-                        width: 10,
+                        width: 8,
                         height: 2,
                         borderRadius: 1,
-                        background: highlight ? '#0d1117' : 'var(--fg)',
-                        opacity: highlight ? 0.85 : 0.7,
+                        background: highlight ? '#07090e' : 'rgba(243, 244, 246, 0.5)',
+                        opacity: highlight ? 0.9 : 0.7,
                       }}
                     />
                   )}
@@ -211,21 +215,25 @@ function Legend() {
       style={{
         display: 'flex',
         flexWrap: 'wrap',
-        gap: 8,
+        gap: '0.75rem',
         justifyContent: 'center',
         fontSize: 11,
         color: 'var(--fg-dim)',
+        marginTop: 4,
+        paddingTop: 8,
+        borderTop: '1px solid var(--border)'
       }}
     >
       {items.map((f) => (
-        <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 500 }}>
           <span
             style={{
-              width: 10,
-              height: 10,
-              borderRadius: 2,
+              width: 8,
+              height: 8,
+              borderRadius: '50%',
               background: FINGER_COLOR[f],
               display: 'inline-block',
+              boxShadow: `0 0 6px ${FINGER_COLOR[f]}66`
             }}
           />
           {FINGER_LABEL[f]}

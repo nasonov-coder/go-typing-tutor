@@ -154,8 +154,8 @@ export default function App() {
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        padding: '1rem 1.5rem',
-        gap: '1rem',
+        padding: '1.5rem',
+        gap: '1.5rem',
         maxWidth: 1280,
         margin: '0 auto',
       }}
@@ -166,16 +166,31 @@ export default function App() {
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: 12,
+          gap: 16,
+          borderBottom: '1px solid var(--border)',
+          paddingBottom: '1rem',
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 22 }}>Go Typing Tutor</h1>
-          <p
+          <h1
             style={{
               margin: 0,
+              fontSize: 26,
+              fontWeight: 800,
+              letterSpacing: '-0.02em',
+              background: 'linear-gradient(90deg, #00f5d4 0%, #a252ff 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            Go Typing Tutor
+          </h1>
+          <p
+            style={{
+              margin: '2px 0 0 0',
               fontSize: 13,
               color: 'var(--fg-dim)',
+              letterSpacing: '0.01em',
             }}
           >
             Practice typing real Go code with VSCode-style assist
@@ -187,26 +202,26 @@ export default function App() {
             onClick={() => setMode((m) => (m === 'assist' ? 'literal' : 'assist'))}
             title="Toggle IDE assist (auto-pair, auto-indent)"
           >
-            Mode: {mode === 'assist' ? 'IDE-assist' : 'Literal'}
+            Mode: <span style={{ color: mode === 'assist' ? 'var(--accent)' : 'inherit', fontWeight: 600 }}>{mode === 'assist' ? 'IDE-assist' : 'Literal'}</span>
           </button>
           <button
             className="btn"
             onClick={() => setShowWs((s) => !s)}
             title="Toggle whitespace markers"
           >
-            Whitespace: {showWs ? 'on' : 'off'}
+            Whitespace: <span style={{ color: showWs ? 'var(--accent)' : 'inherit', fontWeight: 600 }}>{showWs ? 'on' : 'off'}</span>
           </button>
           <button
             className="btn"
             onClick={() => setShowKeyboard((s) => !s)}
             title="Toggle on-screen keyboard"
           >
-            Keyboard: {showKeyboard ? 'on' : 'off'}
+            Keyboard: <span style={{ color: showKeyboard ? 'var(--accent)' : 'inherit', fontWeight: 600 }}>{showKeyboard ? 'on' : 'off'}</span>
           </button>
           <button className="btn" onClick={handleRetry} title="Restart snippet">
             Retry
           </button>
-          <button className="btn" onClick={handleNext} title="Next snippet">
+          <button className="btn btn-primary" onClick={handleNext} title="Next snippet">
             Next →
           </button>
           <button
@@ -221,7 +236,7 @@ export default function App() {
         </div>
       </header>
 
-      <div style={{ display: 'flex', gap: 16, flex: 1, minHeight: 0 }}>
+      <div style={{ display: 'flex', gap: 20, flex: 1, minHeight: 0 }}>
         <SnippetPicker
           index={index}
           selectedId={snippet?.id ?? null}
@@ -236,7 +251,7 @@ export default function App() {
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
-            gap: 12,
+            gap: 16,
             minWidth: 0,
           }}
         >
@@ -251,7 +266,7 @@ export default function App() {
               }}
             >
               <div>
-                <div style={{ fontWeight: 600 }}>
+                <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--fg)' }}>
                   {snippet.title ?? snippet.id}
                 </div>
                 <a
@@ -262,10 +277,13 @@ export default function App() {
                     color: 'var(--fg-dim)',
                     fontSize: 12,
                     textDecoration: 'none',
+                    transition: 'color 0.2s',
                   }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--fg-dim)'; }}
                 >
                   {snippet.source.repo}/{snippet.source.path} ·{' '}
-                  {snippet.source.license}
+                  <span style={{ opacity: 0.8 }}>{snippet.source.license}</span>
                 </a>
               </div>
               <StatsBar stats={displayStats} best={best} />
@@ -273,19 +291,23 @@ export default function App() {
           )}
 
           <div
+            className="cyber-card cyber-scroll"
             style={{
-              background: 'var(--bg-elev)',
-              border: '1px solid #30363d',
-              borderRadius: 8,
-              padding: '1rem 1.25rem',
+              padding: '1.5rem',
               overflow: 'auto',
               position: 'relative',
-              minHeight: 200,
+              minHeight: 220,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
             }}
           >
-            {error && <div style={{ color: '#ff8a90' }}>Error: {error}</div>}
+            {error && <div style={{ color: 'var(--wrong-fg)', fontWeight: 500 }}>Error: {error}</div>}
             {!error && loadingSnippet && (
-              <div style={{ color: 'var(--fg-dim)' }}>Loading snippet…</div>
+              <div style={{ color: 'var(--fg-dim)', textAlign: 'center', fontSize: 15 }}>
+                <span className="caret" style={{ position: 'relative', display: 'inline-block', width: 2, height: 15, marginRight: 8, verticalAlign: 'middle' }} />
+                Loading snippet files…
+              </div>
             )}
             {!error && !loadingSnippet && chars && snippet && (
               <TypingArea
@@ -298,8 +320,8 @@ export default function App() {
               />
             )}
             {!error && !loadingSnippet && !snippet && index.length === 0 && (
-              <div style={{ color: 'var(--fg-dim)' }}>
-                No snippets yet. Add JSON files under
+              <div style={{ color: 'var(--fg-dim)', textAlign: 'center' }}>
+                No snippets found. Add JSON files under
                 <code> public/snippets/ </code>
                 following <code>docs/ADDING_SNIPPETS.md</code>.
               </div>
